@@ -1,8 +1,8 @@
 # TerpMatch Roadmap
 
 ## Part 1: Data collection (Python)
-- [ ] 1. Project scaffold: folder layout, requirements, .gitignore, README stub
-- [ ] 2. PlanetTerp API client: shared session, polite rate limiting, retries with backoff
+- [X] 1. Project scaffold: folder layout, requirements, .gitignore, README stub
+- [X] 2. PlanetTerp API client: shared session, polite rate limiting, retries with backoff
 - [ ] 3. Pagination helper + fetch all courses -> `data/raw/courses.json`
 - [ ] 4. Fetch all professors with reviews -> `data/raw/professors.json`
 - [ ] 5. Fetch grade distributions per course, cached on disk so runs can resume
