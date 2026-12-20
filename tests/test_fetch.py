@@ -36,3 +36,16 @@ def test_fetch_courses_writes_file(tmp_path):
     fetch.fetch_courses(client, department="CMSC", out_dir=tmp_path)
     assert json.loads((tmp_path / "courses.json").read_text()) == courses
     assert client.session.calls[0][1]["department"] == "CMSC"
+
+
+
+def test_fetch_professors_requests_reviews_and_filters_by_dept(tmp_path):
+    profs = [
+        {"name": "Ada", "courses": ["CMSC131", "MATH140"], "reviews": [{"rating": 5}]},
+        {"name": "Bob", "courses": ["ENGL101"], "reviews": []},
+    ]
+    client = make_client(paged(profs))
+    result = fetch.fetch_professors(client, department="cmsc", out_dir=tmp_path)
+    assert [p["name"] for p in result] == ["Ada"]
+    assert client.session.calls[0][1]["reviews"] == "true"
+    assert json.loads((tmp_path / "professors.json").read_text()) == result

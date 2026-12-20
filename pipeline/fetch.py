@@ -36,3 +36,20 @@ def fetch_courses(client, department=None, out_dir=RAW_DIR):
     log.info("Fetched %d courses", len(courses))
     save_json(courses, out_dir / "courses.json")
     return courses
+
+
+
+def fetch_professors(client, department=None, out_dir=RAW_DIR):
+    """All professors and TAs, with their reviews -> professors.json.
+
+    The API can't filter professors by department, so when `department` is set
+    we keep only people who have taught at least one course in it.
+    """
+    profs = list(paginate(client, "professors", reviews=True))
+    if department:
+        dept = department.upper()
+        profs = [p for p in profs if any(c.startswith(dept) for c in p.get("courses", []))]
+    n_reviews = sum(len(p.get("reviews") or []) for p in profs)
+    log.info("Fetched %d professors with %d reviews", len(profs), n_reviews)
+    save_json(profs, out_dir / "professors.json")
+    return profs
