@@ -49,3 +49,33 @@ def test_fetch_professors_requests_reviews_and_filters_by_dept(tmp_path):
     assert [p["name"] for p in result] == ["Ada"]
     assert client.session.calls[0][1]["reviews"] == "true"
     assert json.loads((tmp_path / "professors.json").read_text()) == result
+
+
+
+COURSES = [{"department": "CMSC", "course_number": n} for n in ("131", "132", "216")]
+
+
+def test_fetch_grades_caches_and_resumes(tmp_path):
+    def handler(endpoint, params):
+        return FakeResponse(200, [{"course": params["course"], "A": 10}])
+
+    client = make_client(handler)
+    (tmp_path / "grades").mkdir()
+    (tmp_path / "grades" / "CMSC131.json").write_text("[]")  # already cached
+
+    failed = fetch.fetch_grades(client, COURSES, out_dir=tmp_path)
+
+    assert failed == []
+    assert [p["course"] for _, p in client.session.calls] == ["CMSC132", "CMSC216"]
+    saved = json.loads((tmp_path / "grades" / "CMSC216.json").read_text())
+    assert saved == [{"course": "CMSC216", "A": 10}]
+
+
+def test_fetch_grades_records_failures_and_continues(tmp_path):
+    def handler(endpoint, params):
+        status = 400 if params["course"] == "CMSC132" else 200
+        return FakeResponse(status, [])
+
+    failed = fetch.fetch_grades(make_client(handler), COURSES, out_dir=tmp_path)
+    assert failed == ["CMSC132"]
+    assert (tmp_path / "grades" / "CMSC216.json").exists()

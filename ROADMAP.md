@@ -5,7 +5,7 @@
 - [X] 2. PlanetTerp API client: shared session, polite rate limiting, retries with backoff
 - [X] 3. Pagination helper + fetch all courses -> `data/raw/courses.json`
 - [X] 4. Fetch all professors with reviews -> `data/raw/professors.json`
-- [ ] 5. Fetch grade distributions per course, cached on disk so runs can resume
+- [X] 5. Fetch grade distributions per course, cached on disk so runs can resume
 - [ ] 6. CLI entrypoint (`python -m pipeline.fetch_all`) with department filter + logging
 
 ## Part 2: Cleaning & scoring (Python)
