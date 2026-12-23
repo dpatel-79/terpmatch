@@ -21,3 +21,27 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Fetching data
+
+```bash
+python -m pipeline.fetch_all --dept CMSC   # one department, a few minutes
+python -m pipeline.fetch_all               # all of UMD, a few hours (resumable)
+```
+
+Writes to `data/raw/`:
+
+| File | Contents |
+|------|----------|
+| `courses.json` | Every course: title, credits, professors, average GPA |
+| `professors.json` | Every professor/TA with their student reviews |
+| `grades/<COURSE>.json` | Section-level grade distributions (A+ through W) |
+| `manifest.json` | Counts, timestamp, and any courses that failed |
+
+Grade downloads are cached per course, so if a run is interrupted, re-running the same command picks up where it stopped.
+
+## Tests
+
+```bash
+python -m pytest
+```
