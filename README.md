@@ -17,7 +17,8 @@ See [ROADMAP.md](ROADMAP.md) for progress.
 ## Setup
 
 ```bash
-python -m venv .venv
+python -m venv .venv # Windows
+python3 -m venv .venv # Mac
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
